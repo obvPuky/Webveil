@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebVeils — Weby, které se lijí jen jednou</title>
+<meta name="description" content="WebVeils je atelier webového designu na míru. Žádné šablony, žádné kopie — jen originál, ulitý přesně pro vaši značku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffb877%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23e8482c%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%237c5cff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230a0a0d%22%2F%3E%3Cpath%20d%3D%22M5%209l4%2014%203.5-9%203.5%209L20%209%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M20%209l4%2014%22%20stroke%3D%22%237c5cff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300..900;1,300..900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian: #0a0a0d;
+    --obsidian-2: #131217;
+    --obsidian-3: #1b1a21;
+    --amber: #ff8a3d;
+    --ember: #e8482c;
+    --violet: #7c5cff;
+    --ash: #f4f0e9;
+    --smoke: #948f9a;
+    --line: rgba(244,240,233,0.09);
+    --line-strong: rgba(244,240,233,0.18);
+    --radius: 18px;
+  }
+
+  *,*::before,*::after{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--obsidian);
+    color: var(--ash);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before{
+    content:"";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width: 100%; display:block; }
+  ul{ list-style: none; }
+  section{ position: relative; }
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 10px var(--amber);
+  }
+  h1,h2,h3{ font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.01em; }
+  .btn{
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 28px;
+    border-radius: 100px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .35s ease, border-color .35s ease;
+    white-space: nowrap;
+  }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--amber), var(--ember));
+    color: #1a0a04;
+    box-shadow: 0 8px 30px -8px rgba(255,138,61,0.55);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 14px 38px -8px rgba(255,138,61,0.75); }
+  .btn-ghost{
+    border-color: var(--line-strong);
+    color: var(--ash);
+    background: rgba(244,240,233,0.02);
+  }
+  .btn-ghost:hover{ border-color: var(--amber); background: rgba(255,138,61,0.06); transform: translateY(-2px); }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(16px) saturate(140%);
+    background: rgba(10,10,13,0.55);
+    border-bottom: 1px solid var(--line);
+  }
+  nav{
+    max-width: 1180px; margin: 0 auto; padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.01em;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .logo span.dot{
+    width: 9px; height: 9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--amber) 45%, var(--ember) 100%);
+    box-shadow: 0 0 14px var(--amber);
+  }
+  .nav-links{ display: flex; gap: 36px; font-size: 14.5px; font-weight: 600; color: var(--smoke); }
+  .nav-links a{ transition: color .25s ease; position: relative; }
+  .nav-links a:hover{ color: var(--ash); }
+  .nav-cta{ display:flex; align-items:center; gap:24px; }
+  .nav-toggle{ display: none; }
+
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .nav-cta .btn-ghost{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height: 100svh;
+    display: flex; align-items: center;
+    padding: 160px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-blob-wrap{
+    position: absolute;
+    top: 50%; right: -10%;
+    width: 880px; height: 880px;
+    transform: translateY(-50%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-blob{ width: 100%; height: 100%; filter: blur(2px); }
+  .hero .wrap{ position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0,720px) 1fr; gap: 40px; align-items: center; }
+  .hero-copy{ position: relative; z-index: 3; }
+  .hero-copy .eyebrow{ margin-bottom: 26px; }
+  .hero h1{
+    font-size: clamp(44px, 6.4vw, 84px);
+    line-height: 0.98;
+    color: var(--ash);
+    max-width: 14ch;
+  }
+  .hero h1 em{
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(100deg, var(--amber), var(--ember) 60%, var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.lead{
+    margin-top: 26px;
+    font-size: 18.5px;
+    color: var(--smoke);
+    max-width: 46ch;
+    line-height: 1.7;
+  }
+  .hero-actions{ display: flex; gap: 16px; margin-top: 42px; flex-wrap: wrap; }
+  .hero-stats{
+    display: flex; gap: 44px;
+    margin-top: 72px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    max-width: 560px;
+  }
+  .hero-stats div b{ display:block; font-family:'Fraunces',serif; font-size: 30px; font-weight: 600; }
+  .hero-stats div span{ font-size: 12.5px; color: var(--smoke); font-family:'JetBrains Mono',monospace; letter-spacing: .04em; }
+
+  @media (max-width: 980px){
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .hero-blob-wrap{ opacity: 0.55; right: -30%; }
+  }
+  @media (max-width: 560px){
+    .hero-stats{ gap: 28px; flex-wrap: wrap; }
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--obsidian-2);
+  }
+  .marquee-track{
+    display: inline-flex;
+    animation: scrollMarquee 32s linear infinite;
+  }
+  .marquee-track span{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--smoke);
+    padding: 0 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .marquee-track span.hi{ color: var(--amber); font-style: normal; font-family:'JetBrains Mono',monospace; font-size: 13px; letter-spacing: .1em; }
+  @keyframes scrollMarquee{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+
+  /* ---------- SECTION HEAD ---------- */
+  .sec-head{ max-width: 640px; margin-bottom: 64px; }
+  .sec-head .eyebrow{ margin-bottom: 18px; }
+  .sec-head h2{ font-size: clamp(32px, 4vw, 48px); line-height: 1.08; }
+  .sec-head p{ margin-top: 18px; color: var(--smoke); font-size: 17px; max-width: 52ch; }
+
+  section.pad{ padding: 130px 0; }
+
+  /* ---------- SHOWCASE ---------- */
+  .showcase-grid{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  @media (max-width: 860px){ .showcase-grid{ grid-template-columns: 1fr; } }
+
+  .case-card{
+    background: linear-gradient(180deg, var(--obsidian-3), var(--obsidian-2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .45s ease, box-shadow .45s ease;
+  }
+  .case-card:hover{ transform: translateY(-6px); border-color: var(--line-strong); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.7); }
+
+  .case-mock{
+    aspect-ratio: 16/11;
+    position: relative;
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .case-mock .frame-dots{ display:flex; gap:6px; margin-bottom: 14px; }
+  .case-mock .frame-dots i{ width:7px; height:7px; border-radius:50%; background: rgba(244,240,233,0.18); display:block; }
+  .case-mock .frame-body{
+    border-radius: 10px;
+    height: calc(100% - 24px);
+    padding: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .frame-body .fb-bar{ height: 9px; border-radius: 5px; }
+  .frame-body .fb-row{ display:flex; gap: 10px; flex: 1; }
+  .frame-body .fb-block{ border-radius: 8px; flex:1; }
+
+  .mock-a .frame-body{ background: radial-gradient(circle at 30% 20%, #2a1810, #14100e 70%); }
+  .mock-a .fb-bar{ width: 40%; background: linear-gradient(90deg,var(--amber),var(--ember)); }
+  .mock-a .fb-block:nth-child(1){ background: rgba(255,138,61,0.14); }
+  .mock-a .fb-block:nth-child(2){ background: rgba(255,138,61,0.07); }
+
+  .mock-b .frame-body{ background: radial-gradient(circle at 70% 80%, #1a1530, #121018 70%); }
+  .mock-b .fb-bar{ width: 30%; background: linear-gradient(90deg,var(--violet),#a78bff); }
+  .mock-b .fb-row{ flex-direction: column; }
+  .mock-b .fb-block{ background: rgba(124,92,255,0.12); }
+
+  .mock-c .frame-body{ background: radial-gradient(circle at 20% 80%, #1d2418, #111711 70%); }
+  .mock-c .fb-bar{ width: 50%; background: linear-gradient(90deg,#9fd97a,#5fae53); }
+  .mock-c .fb-block{ background: rgba(159,217,122,0.1); }
+
+  .mock-d .frame-body{ background: radial-gradient(circle at 80% 20%, #241a14, #14110e 70%); }
+  .mock-d .fb-bar{ width: 35%; background: linear-gradient(90deg,#ffd27a,var(--amber)); }
+  .mock-d .fb-row{ gap: 6px; }
+  .mock-d .fb-block{ background: rgba(255,210,122,0.1); }
+
+  .case-info{ padding: 26px 24px 28px; }
+  .case-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 10px; display:block;
+  }
+  .case-info h3{ font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .case-info p{ color: var(--smoke); font-size: 14.5px; line-height: 1.6; }
+  .case-link{ display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-size: 13.5px; font-weight: 700; color: var(--ash); }
+  .case-link svg{ width:14px; height:14px; transition: transform .3s ease; }
+  .case-card:hover .case-link svg{ transform: translateX(4px); }
+
+  /* ---------- PROCESS ---------- */
+  .process-list{ display: flex; flex-direction: column; }
+  .process-item{
+    display: grid; grid-template-columns: 110px 1fr;
+    gap: 32px;
+    padding: 38px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .process-list .process-item:last-child{ border-bottom: 1px solid var(--line); }
+  .process-num{ font-family:'Fraunces',serif; font-size: 46px; font-weight: 300; color: var(--smoke); font-style: italic; }
+  .process-body h3{ font-size: 25px; margin-bottom: 10px; }
+  .process-body p{ color: var(--smoke); max-width: 56ch; font-size: 15.5px; }
+  .process-body .ptag{ font-family:'JetBrains Mono',monospace; font-size: 11.5px; letter-spacing:.08em; text-transform:uppercase; color: var(--amber); display:block; margin-bottom: 8px; }
+  @media (max-width: 640px){ .process-item{ grid-template-columns: 1fr; gap: 10px; } }
+
+  /* ---------- PRICING ---------- */
+  .pricing-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  @media (max-width: 980px){ .pricing-grid{ grid-template-columns: 1fr; } }
+  .price-card{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 38px 30px;
+    background: var(--obsidian-2);
+    display: flex; flex-direction: column;
+    position: relative;
+    transition: transform .4s ease, border-color .4s ease;
+  }
+  .price-card:hover{ transform: translateY(-6px); }
+  .price-card.featured{
+    border-color: rgba(255,138,61,0.5);
+    background: linear-gradient(180deg, rgba(255,138,61,0.07), var(--obsidian-2) 40%);
+  }
+  .price-badge{
+    position: absolute; top: -13px; left: 30px;
+    background: linear-gradient(135deg, var(--amber), var(--ember));
+    color: #1a0a04;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px;
+  }
+  .price-swatch{ width: 34px; height: 34px; border-radius: 50%; margin-bottom: 22px; }
+  .swatch-quartz{ background: radial-gradient(circle at 35% 30%, #fff, #cfd2da 55%, #8d92a3); }
+  .swatch-obsidian{ background: radial-gradient(circle at 35% 30%, #6b6470, #2a242f 55%, #100d14); border: 1px solid rgba(255,255,255,0.12); }
+  .swatch-diamond{ background: radial-gradient(circle at 35% 30%, #fff, #b9e6ff 45%, #6fb8e8); }
+  .price-card h3{ font-size: 26px; margin-bottom: 6px; }
+  .price-card .price-sub{ color: var(--smoke); font-size: 14px; margin-bottom: 22px; }
+  .price-amount{ font-family: 'Fraunces', serif; font-size: 38px; font-weight: 600; margin-bottom: 4px; }
+  .price-amount span{ font-size: 15px; font-family:'Manrope',sans-serif; font-weight: 600; color: var(--smoke); }
+  .price-period{ font-size: 13px; color: var(--smoke); margin-bottom: 28px; font-family:'JetBrains Mono',monospace; }
+  .price-feats{ display:flex; flex-direction: column; gap: 13px; margin-bottom: 32px; flex: 1; }
+  .price-feats li{ display:flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--ash); }
+  .price-feats li svg{ width: 16px; height:16px; flex-shrink:0; margin-top:3px; color: var(--amber); }
+  .price-card .btn{ width: 100%; justify-content: center; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .test-grid{ display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  @media (max-width: 980px){ .test-grid{ grid-template-columns: 1fr; } }
+  .test-card{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 28px;
+    background: var(--obsidian-2);
+  }
+  .test-card p.quote{ font-family:'Fraunces',serif; font-style: italic; font-size: 18px; line-height: 1.5; color: var(--ash); margin-bottom: 24px; }
+  .test-who{ display:flex; align-items:center; gap: 12px; }
+  .test-avatar{ width: 38px; height: 38px; border-radius: 50%; flex-shrink:0; }
+  .test-who b{ display:block; font-size: 14px; }
+  .test-who span{ font-size: 12.5px; color: var(--smoke); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    border-radius: 28px;
+    padding: 80px 64px;
+    background: linear-gradient(135deg, var(--obsidian-3), var(--obsidian-2));
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-panel::after{
+    content:"";
+    position: absolute; width: 520px; height: 520px;
+    right: -180px; top: -180px;
+    background: radial-gradient(circle, rgba(255,138,61,0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 60px; position: relative; z-index: 1; align-items: center; }
+  @media (max-width: 900px){ .contact-grid{ grid-template-columns: 1fr; } .contact-panel{ padding: 56px 28px; } }
+  .contact-copy h2{ font-size: clamp(30px,4vw,42px); line-height: 1.1; margin-bottom: 18px; }
+  .contact-copy p{ color: var(--smoke); font-size: 16px; max-width: 42ch; margin-bottom: 28px; }
+  .contact-meta{ display:flex; flex-direction: column; gap: 14px; font-size: 14.5px; }
+  .contact-meta a{ color: var(--ash); font-weight: 600; }
+  .contact-meta span{ color: var(--smoke); font-family:'JetBrains Mono',monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; display:block; margin-bottom: 2px; }
+
+  form.contact-form{ display: flex; flex-direction: column; gap: 16px; }
+  .field{ display:flex; flex-direction: column; gap: 8px; }
+  .field label{ font-size: 12.5px; font-family:'JetBrains Mono',monospace; letter-spacing:.05em; text-transform: uppercase; color: var(--smoke); }
+  .field input, .field textarea{
+    background: rgba(244,240,233,0.04);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--ash);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    resize: vertical;
+    transition: border-color .3s ease, background .3s ease;
+  }
+  .field input:focus, .field textarea:focus{ outline: none; border-color: var(--amber); background: rgba(255,138,61,0.05); }
+  .field input::placeholder, .field textarea::placeholder{ color: rgba(148,143,154,0.7); }
+  form.contact-form .btn{ margin-top: 6px; }
+  .form-note{ font-size: 12.5px; color: var(--smoke); margin-top: 4px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ border-top: 1px solid var(--line); padding: 56px 0 40px; }
+  .footer-row{ display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-links{ display:flex; gap: 28px; font-size: 13.5px; color: var(--smoke); }
+  .footer-links a:hover{ color: var(--ash); }
+  .footer-fine{ font-size: 12.5px; color: var(--smoke); font-family:'JetBrains Mono',monospace; }
+
+  /* ---------- REVEAL ---------- */
+  [data-reveal]{ opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].in{ opacity: 1; transform: translateY(0); }
+
+  :focus-visible{ outline: 2px solid var(--amber); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    [data-reveal]{ opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo"><svg width="22" height="22" viewBox="0 0 32 32" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffb877"/><stop offset="55%" stop-color="#e8482c"/><stop offset="100%" stop-color="#7c5cff"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#1b1a21"/><path d="M5 9l4 14 3.5-9 3.5 9L20 9" stroke="url(#wg)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 9l4 14" stroke="#7c5cff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg>WebVeils</a>
+    <ul class="nav-links">
+      <li><a href="#ukazky">Ukázky</a></li>
+      <li><a href="#proces">Proces</a></li>
+      <li><a href="#cenik">Ceník</a></li>
+      <li><a href="#reference">Reference</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#kontakt" class="btn btn-ghost">Kontakt</a>
+      <a href="#kontakt" class="btn btn-primary">Poptat web</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob-wrap">
+      <svg class="hero-blob" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moltenGrad" cx="38%" cy="32%" r="75%">
+            <stop offset="0%" stop-color="#ffd9a8"/>
+            <stop offset="22%" stop-color="#ff8a3d"/>
+            <stop offset="55%" stop-color="#e8482c"/>
+            <stop offset="100%" stop-color="#3a1230"/>
+          </radialGradient>
+          <filter id="moltenBlur"><feGaussianBlur stdDeviation="18"/></filter>
+        </defs>
+        <path id="blobPath" fill="url(#moltenGrad)" filter="url(#moltenBlur)">
+          <animate attributeName="d" dur="14s" repeatCount="indefinite"
+            values="
+            M300,90 C420,90 500,170 500,300 C500,430 420,500 300,500 C170,500 90,430 90,300 C90,170 170,90 300,90 Z;
+            M300,70 C440,90 520,180 490,300 C470,420 410,510 290,500 C160,490 80,420 100,290 C115,170 180,55 300,70 Z;
+            M300,95 C410,80 510,160 495,300 C485,440 400,495 295,495 C175,495 95,425 95,300 C95,180 175,105 300,95 Z;
+            M300,90 C420,90 500,170 500,300 C500,430 420,500 300,500 C170,500 90,430 90,300 C90,170 170,90 300,90 Z" />
+        </path>
+      </svg>
+    </div>
+
+    <div class="wrap">
+      <div class="hero-copy" data-reveal>
+        <span class="eyebrow">Atelier webů na míru</span>
+        <h1>Každý web se <em>lije jen jednou.</em></h1>
+        <p class="lead">Netvoříme z šablon. Tavíme nápad vaší značky a odléváme ho do webu, který nemá nikde na světě dvojče — od konceptu po poslední pixel.</p>
+        <div class="hero-actions">
+          <a href="#kontakt" class="btn btn-primary">Domluvit konzultaci</a>
+          <a href="#ukazky" class="btn btn-ghost">Prohlédnout ukázky</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>47</b><span>ulitých webů</span></div>
+          <div><b>0</b><span>použitých šablon</span></div>
+          <div><b>4,9 / 5</b><span>hodnocení klientů</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><span class="hi">001</span>Žádné šablony</span>
+      <span><span class="hi">002</span>Žádné kopie</span>
+      <span><span class="hi">003</span>Jen originál</span>
+      <span><span class="hi">004</span>Ulito na míru</span>
+      <span><span class="hi">001</span>Žádné šablony</span>
+      <span><span class="hi">002</span>Žádné kopie</span>
+      <span><span class="hi">003</span>Jen originál</span>
+      <span><span class="hi">004</span>Ulito na míru</span>
+    </div>
+  </div>
+
+  <!-- SHOWCASE -->
+  <section class="pad" id="ukazky">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Ukázky z dílny</span>
+        <h2>Čtyři odlitky, čtyři úplně jiné formy.</h2>
+        <p>Žádný z těchto webů nevznikl přetažením bloků v konstruktoru. Každý má vlastní typografii, vlastní rytmus i vlastní důvod, proč vypadá přesně takhle.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="case-card" data-reveal>
+          <div class="case-mock mock-a">
+            <div class="frame-dots"><i></i><i></i><i></i></div>
+            <div class="frame-body">
+              <div class="fb-bar"></div>
+              <div class="fb-row"><div class="fb-block"></div><div class="fb-block"></div></div>
+            </div>
+          </div>
+          <div class="case-info">
+            <span class="case-tag">E-shop · Gastronomie</span>
+            <h3>Pražírna Ember</h3>
+            <p>Konfigurátor vlastní směsi kávy s živým náhledem a animovaným pražením zrn při scrollování.</p>
+            <a href="#" class="case-link">Otevřít case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <div class="case-mock mock-b">
+            <div class="frame-dots"><i></i><i></i><i></i></div>
+            <div class="frame-body">
+              <div class="fb-bar"></div>
+              <div class="fb-row"><div class="fb-block"></div></div>
+            </div>
+          </div>
+          <div class="case-info">
+            <span class="case-tag">Portfolio · Architektura</span>
+            <h3>Studio Nordis</h3>
+            <p>Plánky staveb se odhalují jako technické výkresy — tenké linky, žádné fotky, čistá geometrie.</p>
+            <a href="#" class="case-link">Otevřít case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <div class="case-mock mock-c">
+            <div class="frame-dots"><i></i><i></i><i></i></div>
+            <div class="frame-body">
+              <div class="fb-bar"></div>
+              <div class="fb-row"><div class="fb-block"></div><div class="fb-block"></div></div>
+            </div>
+          </div>
+          <div class="case-info">
+            <span class="case-tag">Web aplikace · Wellness</span>
+            <h3>Linka Fit</h3>
+            <p>Interaktivní plánovač tréninků, kde se křivka progresu kreslí rukou psaným fontem.</p>
+            <a href="#" class="case-link">Otevřít case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <div class="case-mock mock-d">
+            <div class="frame-dots"><i></i><i></i><i></i></div>
+            <div class="frame-body">
+              <div class="fb-bar"></div>
+              <div class="fb-row"><div class="fb-block"></div><div class="fb-block"></div><div class="fb-block"></div></div>
+            </div>
+          </div>
+          <div class="case-info">
+            <span class="case-tag">Prezentace · Móda</span>
+            <h3>Atelier Lumie</h3>
+            <p>Kolekce se listuje jako digitální katalog s plátnem, které reaguje na rychlost scrollu.</p>
+            <a href="#" class="case-link">Otevřít case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="pad" id="proces" style="background:var(--obsidian-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Jak se taví web</span>
+        <h2>Čtyři fáze odlévání.</h2>
+        <p>Stejný postup, jakým se zpracovává sklo — a stejně nevratný. Jakmile forma ztuhne, web nese otisk vaší značky natrvalo.</p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-item" data-reveal>
+          <div class="process-num">01</div>
+          <div class="process-body">
+            <span class="ptag">Tavba</span>
+            <h3>Rozpouštíme zadání na základní složky</h3>
+            <p>Probereme značku, cílovku i konkurenci, dokud nezůstane jen čistá podstata toho, co má web dokázat.</p>
+          </div>
+        </div>
+        <div class="process-item" data-reveal>
+          <div class="process-num">02</div>
+          <div class="process-body">
+            <span class="ptag">Lití</span>
+            <h3>Navrhujeme vizuální formu na míru</h3>
+            <p>Typografie, barevnost i layout vznikají od nuly pro tento jeden projekt — žádná recyklace z minulé zakázky.</p>
+          </div>
+        </div>
+        <div class="process-item" data-reveal>
+          <div class="process-num">03</div>
+          <div class="process-body">
+            <span class="ptag">Chlazení</span>
+            <h3>Kódujeme a testujeme do posledního pixelu</h3>
+            <p>Stavíme web ručně psaným kódem, ladíme rychlost a chování na mobilu, tabletu i velkém monitoru.</p>
+          </div>
+        </div>
+        <div class="process-item" data-reveal>
+          <div class="process-num">04</div>
+          <div class="process-body">
+            <span class="ptag">Leštění</span>
+            <h3>Spouštíme a předáváme klíče</h3>
+            <p>Doladíme SEO základ, napojíme analytiku a web odevzdáme i s krátkým zaškolením do správy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pad" id="cenik">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Ceník</span>
+        <h2>Tři čistoty materiálu.</h2>
+        <p>Cena se odvíjí od náročnosti broušení, ne od počtu podstránek. Vyberte úroveň a v konzultaci ji společně doladíme na míru.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card" data-reveal>
+          <div class="price-swatch swatch-quartz"></div>
+          <h3>Křemen</h3>
+          <p class="price-sub">Pro jasný start s vlastní tváří</p>
+          <div class="price-amount">od 3 000 Kč</div>
+          <div class="price-period">jednorázově</div>
+          <ul class="price-feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Jednostránkový web na míru</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Vlastní typografie a paleta</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Responzivní pro mobil i tablet</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Předání do 3 týdnů</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-ghost">Poptat Křemen</a>
+        </div>
+
+        <div class="price-card featured" data-reveal>
+          <span class="price-badge">Nejžádanější</span>
+          <div class="price-swatch swatch-obsidian"></div>
+          <h3>Obsidián</h3>
+          <p class="price-sub">Pro značku, co chce vyniknout</p>
+          <div class="price-amount">od 5 000 Kč</div>
+          <div class="price-period">jednorázově</div>
+          <ul class="price-feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Web na míru do 8 podstránek</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Vlastní ilustrace a animace</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Editovatelný obsah (CMS)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>SEO základ a napojení analytiky</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>30 dní podpory po spuštění</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-primary">Poptat Obsidián</a>
+        </div>
+
+        <div class="price-card" data-reveal>
+          <div class="price-swatch swatch-diamond"></div>
+          <h3>Diamant</h3>
+          <p class="price-sub">Pro e-shop nebo webovou aplikaci</p>
+          <div class="price-amount">od 8 000 Kč</div>
+          <div class="price-period">dle rozsahu</div>
+          <ul class="price-feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Neomezený rozsah a vlastní funkce</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>E-shop nebo zákaznický portál</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Napojení na platby a sklady</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Vyhrazený tým po celou dobu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Dlouhodobý servisní plán</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-ghost">Poptat Diamant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="pad" id="reference" style="background:var(--obsidian-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Reference</span>
+        <h2>Co říkají ti, kdo to ulili s námi.</h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card" data-reveal>
+          <p class="quote">„Čekala jsem šablonu s naším logem. Dostali jsme web, který jsme nikde jinde neviděli — a zákazníci si ho pamatují.“</p>
+          <div class="test-who">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#ffb87a,#e8482c);"></div>
+            <div><b>Tereza Vlková</b><span>Atelier Lumie</span></div>
+          </div>
+        </div>
+        <div class="test-card" data-reveal>
+          <p class="quote">„Proces byl klidný a srozumitelný od první schůzky. Žádné nekonečné revize, jen postupné broušení k výsledku.“</p>
+          <div class="test-who">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#a78bff,#7c5cff);"></div>
+            <div><b>Marek Holub</b><span>Studio Nordis</span></div>
+          </div>
+        </div>
+        <div class="test-card" data-reveal>
+          <p class="quote">„Tržby z webu nám za první měsíc po spuštění vzrostly o čtvrtinu. Hlavně ale konečně vypadáme jako my.“</p>
+          <div class="test-who">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#9fd97a,#5fae53);"></div>
+            <div><b>Petr Soukal</b><span>Pražírna Ember</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="pad" id="kontakt">
+    <div class="wrap">
+      <div class="contact-panel" data-reveal>
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <span class="eyebrow">Poptávka</span>
+            <h2 style="margin-top:18px;">Ulijeme i váš web.</h2>
+            <p>Napište pár vět o projektu. Ozveme se do 24 hodin s návrhem prvního kroku — bez závazků a bez tlaku.</p>
+            <div class="contact-meta">
+              <div><span>E-mail</span><a href="mailto:axerioleads@gmail.com">axerioleads@gmail.com</a></div>
+              <div><span>Telefon</span><a href="tel:+420775013081">+420 775 013 081</a></div>
+              <div><span>Studio</span><a href="#">Ostrava · po domluvě i online</a></div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" action="https://formsubmit.co/axerioleads@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nová poptávka z webu WebVeils">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" id="formNext" value="">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="field">
+              <label for="name">Jméno</label>
+              <input type="text" id="name" name="name" placeholder="Jak vás máme oslovovat" required>
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="vy@firma.cz" required>
+            </div>
+            <div class="field">
+              <label for="message">Co plánujete</label>
+              <textarea id="message" name="message" rows="4" placeholder="Pár vět o projektu, termínu a rozpočtu" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Odeslat poptávku</button>
+            <p class="form-note">Odesláním souhlasíte, že se vám ozveme zpět e-mailem nebo telefonicky.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <a href="#top" class="logo" style="font-size:17px;"><svg width="22" height="22" viewBox="0 0 32 32" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffb877"/><stop offset="55%" stop-color="#e8482c"/><stop offset="100%" stop-color="#7c5cff"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#1b1a21"/><path d="M5 9l4 14 3.5-9 3.5 9L20 9" stroke="url(#wg)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 9l4 14" stroke="#7c5cff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg>WebVeils</a>
+    <ul class="footer-links">
+      <li><a href="#ukazky">Ukázky</a></li>
+      <li><a href="#proces">Proces</a></li>
+      <li><a href="#cenik">Ceník</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <span class="footer-fine">© 2026 WebVeils</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Stagger cards within grids
+  document.querySelectorAll('.showcase-grid, .pricing-grid, .test-grid').forEach(grid => {
+    [...grid.children].forEach((child, i) => {
+      child.style.transitionDelay = (i * 90) + 'ms';
+    });
+  });
+
+  // Subtle parallax on hero blob following pointer
+  const blobWrap = document.querySelector('.hero-blob-wrap');
+  if (blobWrap && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    window.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 30;
+      blobWrap.style.transform = `translate(${x}px, calc(-50% + ${y}px))`;
+    }, { passive: true });
+  }
+
+  // Contact form: plain native submission to FormSubmit (no fetch/CORS involved —
+  // this is the most reliable way to deliver mail, works even opened as a local file)
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const nextField = document.getElementById('formNext');
+
+  // Point FormSubmit's redirect-after-send back to this page's #kontakt section.
+  // Falls back gracefully on FormSubmit's own thank-you page if the URL is a local file.
+  if (nextField) {
+    const base = window.location.href.split('#')[0];
+    nextField.value = base.startsWith('file://') ? '' : base + '#kontakt-odeslano';
+  }
+
+  form.addEventListener('submit', () => {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Odesílám…';
+    submitBtn.style.opacity = '0.7';
+    // No preventDefault here on purpose: the browser performs a real, full POST
+    // straight to FormSubmit, which is what actually delivers the e-mail.
+  });
+
+  // After FormSubmit redirects back here, confirm success and tidy the URL
+  if (window.location.hash === '#kontakt-odeslano') {
+    const formNote = form.querySelector('.form-note');
+    if (formNote) formNote.textContent = 'Díky! Poptávka dorazila na axerioleads@gmail.com — ozveme se do 24 hodin.';
+    document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', window.location.pathname + '#kontakt');
+  }
+</script>
+
+</body>
+</html>
